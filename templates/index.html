@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Python Ad Blocker</title>
+
+</head>
+
+<body>
+
+<h1>Python Ad Blocker Dashboard</h1>
+
+<h2>Total Blocked</h2>
+
+<h3>{{ total_blocks}}</h3>
+
+<hr>
+
+<h2>Top Domains</h2>
+
+<ul>
+
+{% for domain,count in top_domain %}
+
+<li>{{domain}} : {{count}}</li>
+
+{% endfor %}
+
+</ul>
+
+<hr>
+
+<h2>Recent Blocks</h2>
+
+<table border="1">
+
+<tr>
+
+<th>Domain</th>
+
+<th>Time</th>
+
+</tr>
+
+{% for url, domain, time in letest_block %}
+
+<tr>
+<td>{{url}}</td>
+<td>{{domain}}</td>
+
+<td>{{time}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
